@@ -1,0 +1,584 @@
+/* Form styles for modal sign up */
+.automechs-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.automechs-form input,
+.automechs-form select {
+  padding: 0.6rem 0.8rem;
+  border-radius: 5px;
+  border: 1px solid #444;
+  background: #23272f;
+  color: #fff;
+  font-size: 1rem;
+}
+.automechs-form input:focus,
+.automechs-form select:focus {
+  outline: 2px solid #6ec1e4;
+  border-color: #6ec1e4;
+}
+.automechs-form button[type="submit"] {
+  margin-top: 1rem;
+}
+/* AutoMechs base layout styles */
+.automechs-root {
+  min-height: 100vh;
+  width: 100%;
+  background: #23272f;
+  color: #fff;
+  font-family: system-ui, Arial, sans-serif;
+  /* make room for the fixed header so content doesn't get hidden */
+  /* use a CSS variable so it's consistent across components */
+  --header-height: 72px;
+  --max-width: 1100px;
+  padding-top: var(--header-height);
+}
+
+.automechs-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1200;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #181c22;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.automechs-logo {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #6ec1e4;
+}
+.automechs-header nav {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+/* Hamburger button for mobile */
+.hamburger {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.3rem;
+  margin-left: 0.5rem;
+}
+.hamburger-box {
+  width: 26px;
+  height: 18px;
+  position: relative;
+  display: inline-block;
+}
+.hamburger-inner,
+.hamburger-inner:before,
+.hamburger-inner:after {
+  width: 26px;
+  height: 2px;
+  background-color: #e6eef7;
+  position: absolute;
+  left: 0;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+.hamburger-inner {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.hamburger-inner:before {
+  content: "";
+  top: -8px;
+}
+.hamburger-inner:after {
+  content: "";
+  top: 8px;
+}
+.hamburger-box.open .hamburger-inner {
+  transform: rotate(45deg);
+}
+.hamburger-box.open .hamburger-inner:before {
+  transform: rotate(90deg) translateX(0);
+  top: 0;
+}
+.hamburger-box.open .hamburger-inner:after {
+  opacity: 0;
+}
+
+/* Mobile nav: hidden by default on small screens */
+.primary-nav {
+  display: flex;
+  gap: 0.6rem;
+}
+
+@media (max-width: 800px) {
+  .hamburger {
+    display: inline-block;
+  }
+  header .primary-nav {
+    display: none !important;
+    position: absolute;
+    top: calc(var(--header-height) - 8px);
+    right: 12px;
+    background: #181c22;
+    padding: 0.75rem;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    flex-direction: column;
+  }
+  header .primary-nav.open {
+    display: flex !important;
+  }
+  .primary-nav .automechs-btn {
+    width: 100%;
+    text-align: left;
+  }
+}
+.automechs-btn {
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  border: none;
+  background: #353b48;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.automechs-btn.primary {
+  background: #6ec1e4;
+  color: #181c22;
+  font-weight: bold;
+}
+.automechs-btn:hover {
+  background: #6ec1e4;
+  color: #181c22;
+}
+.automechs-btn.close {
+  background: #b23b3b;
+  color: #fff;
+}
+
+.automechs-hero {
+  margin: 0;
+  /* make hero fill remaining viewport but account for fixed header */
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.automechs-hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  max-width: 900px;
+}
+.automechs-hero p {
+  font-size: 1.2rem;
+  color: #b0b8c1;
+  max-width: 700px;
+}
+
+/* Page container styles for About/Contact/Testimony */
+.page .container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  background: transparent;
+}
+.page h2 { font-size: 1.8rem; margin-bottom: 0.8rem; }
+.testimony-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.testimony-card { background: #2b3138; padding: 1rem; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+
+/* Back to homepage button styling */
+.page .automechs-btn { margin-top: 0.6rem; }
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: var(--max-width);
+  padding: 1rem;
+}
+
+.hero-left {
+  flex: 1 1 400px;
+  text-align: center;
+}
+
+.hero-right {
+  flex: 1 1 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+  padding: 0.6rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(18, 38, 63, 0.12);
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .hero-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hero-left {
+    text-align: left;
+  }
+}
+
+.automechs-engineers {
+  max-width: var(--max-width);
+  margin: 0 auto 2rem auto;
+  padding: 1rem;
+}
+.automechs-engineers h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.engineer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
+.engineer-card {
+  background: #2d323b;
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  min-height: 140px;
+}
+.engineer-icon {
+  width: 72px;
+  height: 72px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+.engineer-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.engineer-icon .icon {
+  width: 100%;
+  height: 100%;
+  color: #081018; /* dark icon inside the white box */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+.engineer-icon .icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.engineer-role {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Registered accounts styles */
+.automechs-accounts {
+  max-width: var(--max-width);
+  margin: 0 auto 3rem auto;
+  padding: 1rem;
+}
+.accounts-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.account-card {
+  background: #2b3138;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #e6eef7;
+}
+.accounts-empty {
+  text-align: center;
+  color: #9aa6b2;
+}
+
+/* Modal styles */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1300; /* ensure modals overlay the fixed header */
+  overflow: auto; /* allow modal content to scroll on small screens */
+}
+.modal {
+  background: #23272f;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+  width: 100%;
+  max-width: 640px;
+  box-sizing: border-box;
+  margin: 1rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .automechs-header {
+    /* Keep header as a row on small screens to match your preference */
+    flex-direction: row;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .automechs-hero h1 {
+    font-size: 1.5rem;
+  }
+  .engineer-grid {
+    grid-template-columns: 1fr;
+  }
+  .modal {
+    min-width: 90vw;
+    padding: 1rem;
+  }
+}
+
+/* Avatar and testimony tweaks */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.team-card { background: #2b3138; padding: 1rem; border-radius: 10px; display:flex; gap:0.75rem; align-items:flex-start; }
+.team-avatar, .testimony-avatar { width:48px; height:48px; border-radius:50%; object-fit:cover; box-shadow:0 6px 18px rgba(0,0,0,0.18); }
+.testimony-head { display:flex; gap:0.6rem; align-items:center; margin-bottom:0.4rem; }
+
+/* Small badge for unread counts inside header buttons */
+.badge { display:inline-flex; align-items:center; justify-content:center; font-size:0.75rem; width:20px; height:20px; border-radius:50%; background:#b23b3b; color:#fff; margin-left:6px; padding:2px; }
+
+/* Ensure body has no default margin that could create horizontal scroll */
+body { margin: 0; }
+
+/* Progressive enhancement: use display:contents when supported.
+   This lets the body act like it's not an extra wrapper for layout in modern browsers.
+   Keep margin reset as fallback for older browsers. */
+@supports (display: contents) {
+  body { display: contents; }
+}
+
+/* Make main page containers stretch to available width on supported browsers
+   while still constraining with --max-width to avoid extreme wide layouts. */
+.page,
+.automechs-root,
+.container,
+.automechs-hero,
+.hero-inner,
+.automechs-engineers,
+.automechs-accounts {
+  /* prefer the available-fill value where supported */
+  width: -webkit-fill-available;
+  width: -moz-available;
+  width: fill-available;
+  /* keep a sensible max width so content stays readable */
+  max-width: var(--max-width);
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Messaging styles */
+.inbox {
+  margin-top: 1.5rem;
+}
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.message-item {
+  background: #1f262b;
+  padding: 0.8rem;
+  border-radius: 8px;
+}
+.message-meta {
+  font-size: 0.9rem;
+  color: #9aa6ad;
+  display: flex;
+  justify-content: space-between;
+}
+.message-text {
+  margin-top: 0.4rem;
+}
+.automechs-form textarea {
+  padding: 0.6rem;
+  border-radius: 6px;
+  background: #14191c;
+  border: 1px solid #333;
+  color: #fff;
+}
+
+.engineer-card .badge {
+  margin-left: 0.4rem;
+}
+
+/* Services grid for users */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.service-card {
+  background: #2b3138;
+  padding: 1.25rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+.service-name {
+  font-weight: 600;
+}
+.service-count {
+  color: #9aa6ad;
+  margin-top: 0.4rem;
+}
+
+.service-icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 0.6rem;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.service-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.service-icon .icon {
+  width: 100%;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6ec1e4;
+  font-size: 26px;
+}
+.service-icon .icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* center main root content */
+.automechs-root {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  /* allow child sections to stretch to full available width on large screens */
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+/* Use display:contents when available to let children participate directly in layout
+   (progressive enhancement). Browsers that don't support it will keep the flex fallback. */
+@supports (display: contents) {
+  .automechs-root {
+    display: contents;
+  }
+}
+
+/* center modals content */
+.modal {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.engineers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 0.6rem;
+}
+.engineer-list-item {
+  background: #1f262b;
+  padding: 0.8rem;
+  border-radius: 8px;
+}
+.engineer-list-item .automechs-btn {
+  margin-top: 0.4rem;
+}
+
+/* Inbox badge */
+.badge {
+  background: #b23b3b;
+  color: #fff;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  margin-left: 0.5rem;
+}
+.message-item .automechs-btn.close {
+  background: #b23b3b;
+}
+
+.message-item .automechs-btn {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.9rem;
+}
